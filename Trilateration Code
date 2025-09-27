@@ -1,0 +1,54 @@
+@name Trilateration (2D and 3D)
+
+#[
+Made by @mabapro08
+
+Trilateration, not be confused with triangulation. (trilateration use distances, triangulation use angles)
+
+Learn more about trilateration:
+https://en.wikipedia.org/wiki/Trilateration
+https://stackoverflow.com/questions/16176656/trilateration-and-locating-the-point-x-y-z
+
+----------------------------------------------------------
+
+ 2D Trilateration Illustration
+
+ [?,?]a
+      |\
+      | \
+   D1 |  \ D3
+      |   \
+      |____\
+ [0,0]b  D2 c[3,0]
+
+Vertex b represents [0,0]. Vertex c must be on the x axis (Ex: [3,0]). Vertex a is the unknown position.
+
+The values D1, D2, and D3 are the distance between the two vextex points of an edge, as shown in the illustration. (Ex: D1 = distance from vertex a to b)
+]#
+
+function vector trilateration2D([D1 D2 D3]:number)
+{
+    local I = D1^2 + D2^2 - D3^2
+    
+    return vec( I/(2*D2) , sqrt(D1^2 - (I^2 / (4*D2^2))) , 0 )
+}
+
+#----------------------------------------------------------
+
+#3D Trilateration
+
+#A fourth vertex (d) is necessary for 3D trilateration. This vertex must to be on the z axis (Ex: [0,0,5]).
+
+#The values D1, D2, and D3 are identical to those for 2D trilateration. D4 is the distance from vertex b to d. D5 is the distance from d to a.
+
+function vector trilateration3D([D1 D2 D3 D4 D5]:number)
+{
+    local I1 = D1^2 + D2^2 - D3^2
+    
+    local Y = sqrt(D1^2 - (I1^2 / (4*D2^2)))
+    local Z = (D1^2 + D4^2 - D5^2)/(2*D4)
+    
+    return vec( I1/(2*D2) , sqrt(Y^2-abs(Z)^2) , Z )
+}
+
+#----------------------------------------------------------
